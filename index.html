@@ -315,8 +315,20 @@ body.kids-mode .kids-hero-art{display:grid}
 body.kids-mode .kids-congrats{display:inline-flex}
 .kids-friends-row{display:none}
 .diploma-preview{margin:26px auto 0;max-width:820px}
+.dip-item{max-width:820px;margin:0 auto}
+.dip-item+.dip-item{margin-top:28px;padding-top:22px;border-top:1px dashed #e3e9f1}
+.dip-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;text-align:left}
+.dip-item-title{font:800 14px/1.35 var(--font-head);color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dip-item-award{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.dip-item-award.gold{background:#fff7dd;color:#966800;border-color:#f3dda0}
+.dip-item-award.silver{background:#f1f5f9;color:#4f5e70;border-color:#d8e0ea}
+.dip-item-award.bronze{background:#fff0e4;color:#985023;border-color:#f2d0b5}
+.dip-item-award.part{background:#eef7e8;color:#48773a;border-color:#cfe6c1}
+.dip-item-award.thanks{background:#f1edff;color:#5a3fb8;border-color:#d9ceff}
+.dip-item .btn.small{white-space:nowrap}
 .result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
 .result-actions .primary-btn{min-width:200px}
+.dip-item-head .btn.green{background:#1f8f5f;border-color:#1f8f5f}
 .result-hint{margin-top:20px;font-size:11px;color:#9aa4b2;line-height:1.55}
 
 /* medals */
@@ -377,18 +389,19 @@ input:focus,select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0
 .add-box{display:none;border:1.5px dashed #cbd5e1;border-radius:14px;padding:15px;margin-top:14px;background:#f8fafc}
 .add-box.show{display:block}
 .table-wrap{overflow-x:auto;margin-top:16px;border:1px solid #e8edf5;border-radius:14px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
 th{background:var(--navy);color:#fff;padding:11px 10px;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:nth-child(even) td{background:#fbfcfe}
 tbody tr:hover td{background:#f5f8ff}
 td .sub{display:block;color:#94a3b8;font-size:10.5px;margin-top:2px;white-space:nowrap}
-.blk-cell{min-width:150px}
+.blk-cell{min-width:205px;vertical-align:top}
+.blk-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .blk-score{display:block;font-size:11.5px;color:#7a8798;white-space:nowrap}
 .blk-score b{font:800 14px/1.2 var(--font-head);color:var(--ink)}
 .blk-award{
-  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:2px 8px;
+  display:inline-flex;align-items:center;gap:5px;padding:2px 8px;
   border-radius:999px;font-size:10px;font-weight:800;line-height:1.45;white-space:nowrap;
 }
 .blk-award::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
@@ -396,8 +409,22 @@ td .sub{display:block;color:#94a3b8;font-size:10.5px;margin-top:2px;white-space:
 .blk-award.silver{background:#f1f5f9;color:#4f5e70;border:1px solid #d8e0ea}
 .blk-award.bronze{background:#fff0e4;color:#985023;border:1px solid #f2d0b5}
 .blk-award.part{background:#eef7e8;color:#48773a;border:1px solid #cfe6c1}
+.blk-award.thanks{background:#f1edff;color:#5a3fb8;border:1px solid #d9ceff}
 .blk-empty{color:#a5b0bf}
 td select{padding:7px 9px;border-radius:9px;border:1px solid #dbe3ee;font-size:11.5px;background:#fff;width:auto;min-width:140px}
+td select.blk-select{
+  display:block;margin-top:6px;padding:4px 21px 4px 7px;border-radius:7px;font-size:10.5px;
+  border:1px solid #dbe3ee;background:#fff;width:auto;max-width:100%;min-width:0;height:26px;
+}
+td select.blk-select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(36,86,216,.12)}
+.blk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+.blk-foot .sub{margin-top:0}
+.blk-print{
+  border:1px solid #cbd8f2;background:#f5f8ff;color:var(--blue);border-radius:7px;
+  padding:3px 7px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;
+  transition:background .15s,border-color .15s;
+}
+.blk-print:hover{background:#e8efff;border-color:#9bb2f1}
 .del{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:11.5px;font-weight:800;transition:background .15s}
 .del:hover{background:#fee2e2}
 .empty-note{font-size:12px;color:var(--muted-2);margin-top:12px;line-height:1.5}
@@ -559,6 +586,8 @@ body.kids-mode .result-stage{background:transparent}
 body.kids-mode .result-card{background:#fff;border:3px solid #fff;border-radius:28px;box-shadow:0 8px 0 #cfeaff,0 26px 54px rgba(37,99,235,.16)}
 body.kids-mode .result-eyebrow{color:#7652dc}
 body.kids-mode .result-card h1{color:#30294a;letter-spacing:-1px}
+body.kids-mode .dip-item+.dip-item{border-color:#ece6f8}
+body.kids-mode .dip-item-head .btn.primary{background:#7652dc;border-color:#7652dc;border-radius:11px}
 body.kids-mode .res-ready{background:#eafaf0;border-color:#b7efcd;color:#14683a}
 body.kids-mode .kids-friends-row{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
 body.kids-mode .kids-friends-row svg{width:52px;height:52px;animation:mascotFloat 2.8s ease-in-out infinite;will-change:transform}
@@ -597,6 +626,7 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
 .dip-flourish{width:230px;height:10px;margin:10px 0 4px}
 .dip-lead{font-size:19px;font-style:italic;color:#6b6b66;margin-top:6px}
 .dip-tagline{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#C9932B;font-weight:700;margin-top:4px}
+.dip-block{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1F3B73;font-weight:700;margin-top:2px}
 .dip-person{font-family:Georgia,serif;font-weight:700;font-size:46px;color:#B01B2E;margin-top:6px;line-height:1.15;padding:0 30px;overflow-wrap:anywhere}
 .dip-person.long{font-size:34px}
 .dip-desc{font-family:Georgia,serif;font-size:20px;color:#2b2b2b;max-width:700px;margin-top:14px;line-height:1.45}
@@ -733,6 +763,9 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
   .result-actions{flex-direction:column;gap:9px}
   .result-actions button,.result-actions .primary-btn{width:100%;min-height:47px}
   .diploma-preview{margin-top:20px}
+  .dip-item-head{flex-direction:column;align-items:stretch;gap:8px}
+  .dip-item-head .btn{width:100%;min-height:42px}
+  .dip-item+.dip-item{margin-top:20px;padding-top:16px}
   body.kids-mode .kids-friends-row svg{width:42px;height:42px}
   .panel-stage{padding:24px 14px 45px}
   .panel-card{padding:17px 14px;border-radius:16px}
@@ -1048,16 +1081,15 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
           <p class="result-sub" id="resSub"></p>
           <div class="result-badges">
             <span class="kids-congrats">★ Ты суперзвезда! Так держать!</span>
-            <span class="res-ready">✓ Ваш диплом уже готов!</span>
+            <span class="res-ready">✓ Диплом за этот блок уже готов!</span>
           </div>
         </div>
         <div id="diplomaPreview" class="diploma-preview"></div>
         <div class="result-actions">
-          <button type="button" class="primary-btn" onclick="printCurrent()">Печать диплома / PDF <span class="btn-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="btn green" id="otherBlockBtn" onclick="goOtherBlock()"></button>
           <button type="button" class="btn ghost" onclick="resetName()">Пройти за другого участника</button>
         </div>
-        <p class="result-hint">Диплом сохраняется в PDF или печатается на листе А4. Награда обновится, когда вы пройдёте оба блока.</p>
+        <p class="result-hint">У ребёнка и родителя свои дипломы: диплом за блок «Для детей» и диплом за блок «Для родителей» скачиваются и печатаются отдельно на листе А4 (PDF).</p>
       </div>
     </div>
   </section>
@@ -1111,7 +1143,7 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
 
           <div class="table-wrap">
             <table>
-              <thead><tr><th>№</th><th>Участник</th><th>Для детей</th><th>Для родителей</th><th>Результат</th><th>Итоговый диплом</th><th></th></tr></thead>
+              <thead><tr><th>№</th><th>Участник</th><th>Для детей</th><th>Для родителей</th><th>Результат</th><th></th></tr></thead>
               <tbody id="tbody"></tbody>
             </table>
           </div>
@@ -1229,6 +1261,7 @@ const PARENTS=[
 ];
 
 let S={name:'',block:null,idx:0,score:0,chosen:null,answered:false};
+let RESULT_P=null;
 let PREVIEW_MODE='parents';
 let PARTS=loadP();
 let ORG=loadOrg();
@@ -1258,7 +1291,8 @@ function normalizeRow(r){
     kidsDate:r.kidsDate||r.kids_date||null,
     parents:r.parents==null?null:Number(r.parents),
     parentsDate:r.parentsDate||r.parents_date||null,
-    customAward:r.customAward||r.custom_award||null
+    customAwardKids:r.customAwardKids||r.custom_award_kids||null,
+    customAwardParents:r.customAwardParents||r.custom_award_parents||null
   };
 }
 function show(id){
@@ -1399,9 +1433,14 @@ function pct(p){
 }
 function totalScore(p){let t=0;if(p.kids!=null)t+=p.kids;if(p.parents!=null)t+=p.parents;return t}
 function autoAwardPct(x){return x>=90?'gold':(x>=70?'silver':(x>=50?'bronze':'part'))}
-function autoAward(p){return autoAwardPct(pct(p))}
 function autoAwardBlock(score,total){return score==null?null:autoAwardPct(Math.round(score/total*100))}
-function award(p){return p.customAward||autoAward(p)}
+function blockAward(p,block){
+  if(!p||p[block]==null)return null;
+  const custom=block==='kids'?p.customAwardKids:p.customAwardParents;
+  return custom||autoAwardBlock(p[block],10);
+}
+function blockTitle(block){return block==='kids'?'Для детей':'Для родителей'}
+function blockDiplomaTitle(block){return block==='kids'?'Диплом ребёнка · блок «Для детей»':'Диплом родителя · блок «Для родителей»'}
 const AW_NAMES={gold:'Диплом победителя',silver:'Диплом призёра (серебро)',bronze:'Диплом призёра (бронза)',part:'Грамота участника',thanks:'Благодарность'};
 const AW_TITLES={gold:'ДИПЛОМ ПОБЕДИТЕЛЯ',silver:'ДИПЛОМ ПРИЗЁРА',bronze:'ДИПЛОМ ПРИЗЁРА',part:'ГРАМОТА УЧАСТНИКА',thanks:'БЛАГОДАРНОСТЬ'};
 const AW_TEXT={
@@ -1515,7 +1554,7 @@ function goBackFromQuiz(){
 async function finishBlock(){
   const key=S.name.trim().toLowerCase();
   let p=PARTS.find(x=>x.key===key);
-  if(!p){p={key:key,name:S.name.trim(),kids:null,parents:null};PARTS.push(p)}
+  if(!p){p={key:key,name:S.name.trim(),kids:null,parents:null,customAwardKids:null,customAwardParents:null};PARTS.push(p)}
   const d=nowStr();
   let saved=null;
   try{
@@ -1529,25 +1568,26 @@ async function finishBlock(){
     if(idx>=0)PARTS[idx]=saved;else PARTS.push(saved);
     p=saved;
   }else{
-    if(S.block==='kids'){p.kids=S.score;p.kidsDate=d}else{p.parents=S.score;p.parentsDate=d}
-    p.customAward=null;
+    if(S.block==='kids'){p.kids=S.score;p.kidsDate=d;p.customAwardKids=null}
+    else{p.parents=S.score;p.parentsDate=d;p.customAwardParents=null}
   }
   saveP();
   showResult(p);
 }
 function showResult(p){
+  RESULT_P=p;
   const list=S.block==='kids'?KIDS:PARENTS;
-  const aw=award(p);
+  const aw=blockAward(p,S.block)||'part';
   PREVIEW_MODE=S.block;
   document.body.classList.toggle('kids-mode', S.block==='kids');
   syncModeButtons();
   if(S.block==='kids')spawnConfetti();
   document.getElementById('resMedal').innerHTML=medalHTML(aw);
-  document.getElementById('resLine').textContent=S.name+', ваш результат: '+S.score+' из '+list.length+'!';
+  document.getElementById('resLine').textContent=S.name+', результат за блок «'+blockTitle(S.block)+'»: '+S.score+' из '+list.length+'!';
   const doneKids=p.kids!=null,doneParents=p.parents!=null;
   let sub='';
-  if(doneKids&&doneParents)sub='Общий итог за два блока: '+pct(p)+'%. Награда — '+AW_NAMES[aw].toLowerCase()+'.';
-  else sub='Пройдите и второй блок — очки сложатся, а диплом обновится автоматически.';
+  if(doneKids&&doneParents)sub='Диплом за блок «Для детей» и диплом за блок «Для родителей» — отдельные: каждый можно скачать и распечатать отдельно.';
+  else sub='Пройдите и второй блок — для него будет свой отдельный диплом.';
   document.getElementById('resSub').textContent=sub;
   const kick=document.getElementById('resKicker');
   if(kick)kick.textContent=S.block==='kids'?'ТВОЙ РЕЗУЛЬТАТ ★':'ТВОЙ РЕЗУЛЬТАТ';
@@ -1557,14 +1597,26 @@ function showResult(p){
   else{ob.style.display='none'}
   renderDiplomaPreview(p);
   show('screen-result');
-  requestAnimationFrame(()=>fitDiploma(document.getElementById('diplomaPreview')));
+  requestAnimationFrame(()=>document.querySelectorAll('#diplomaPreview .dip-scale').forEach(fitDiploma));
 }
 function renderDiplomaPreview(p){
   const cont=document.getElementById('diplomaPreview');
-  cont.innerHTML='<div class="dip-scale"><div class="dip-holder">'+diplomaHTML(p)+'</div></div>';
-  requestAnimationFrame(()=>fitDiploma(cont));
+  const blocks=['kids','parents'].filter(b=>p&&p[b]!=null);
+  cont.innerHTML=blocks.map(b=>{
+    const aw=blockAward(p,b);
+    return '<section class="dip-item" data-block="'+b+'">'
+      +'<div class="dip-item-head">'
+      +'<div class="dip-item-title">'+blockDiplomaTitle(b)
+      +'<span class="dip-item-award '+aw+'">'+esc(AW_NAMES[aw])+'</span></div>'
+      +'<button type="button" class="btn primary small" onclick="printResultBlock(\''+b+'\')">Скачать / печать PDF</button>'
+      +'</div>'
+      +'<div class="dip-scale"><div class="dip-holder">'+diplomaHTML(p,b)+'</div></div>'
+      +'</section>';
+  }).join('');
+  requestAnimationFrame(()=>cont.querySelectorAll('.dip-scale').forEach(fitDiploma));
 }
 function fitDiploma(cont){
+  if(!cont)return;
   const holder=cont.querySelector('.dip-holder');
   const d=cont.querySelector('.diploma');
   if(!holder||!d)return;
@@ -1575,8 +1627,7 @@ function fitDiploma(cont){
   d.style.transform='scale('+scale+')';
 }
 window.addEventListener('resize',()=>{
-  const cont=document.getElementById('diplomaPreview');
-  if(cont&&cont.querySelector('.diploma'))fitDiploma(cont);
+  document.querySelectorAll('#diplomaPreview .dip-scale').forEach(fitDiploma);
 });
 function goOtherBlock(){
   const p=currentP();
@@ -1588,6 +1639,7 @@ function currentP(){
   return PARTS.find(x=>x.key===key);
 }
 function resetName(){
+  RESULT_P=null;
   S={name:'',block:null,idx:0,score:0,chosen:null,answered:false};
   show('screen-home');
   applyPreview();
@@ -1643,13 +1695,13 @@ function diplomaFlourish(){
     +'<path d="M115 0 L122 5 L115 10 L108 5 Z" fill="#B01B2E"/>'
     +'</svg>';
 }
-function diplomaHTML(p){
-  const key=award(p);
+function diplomaHTML(p,block){
+  const key=blockAward(p,block)||'part';
   const t=DIP_TYPES[key]||DIP_TYPES.part;
   const o=ORG||{};
   const nm=String(p.name||'_______________');
   const nameCls=nm.length>30?'dip-person long':'dip-person';
-  return '<article class="diploma" data-type="'+key+'">'
+  return '<article class="diploma" data-type="'+key+'" data-block="'+(block||'')+'">'
     +'<span class="dip-corner tl"></span><span class="dip-corner tr"></span><span class="dip-corner bl"></span><span class="dip-corner br"></span>'
     +'<p class="dip-organization">'+esc(o.name||DEFAULT_ORG_NAME)+'</p>'
     +diplomaBadgeSVG()
@@ -1657,6 +1709,7 @@ function diplomaHTML(p){
     +'<div class="dip-subtitle">'+t.sub+'</div>'
     +diplomaFlourish()
     +'<div class="dip-tagline">Викторина «Готов к труду и обороне»</div>'
+    +'<div class="dip-block">Блок «'+blockTitle(block||'kids')+'»</div>'
     +(key==='thanks'?'':'<p class="dip-lead">награждается</p>')
     +'<div class="'+nameCls+'">'+esc(nm)+'</div>'
     +'<p class="dip-desc">'+t.desc+'</p>'
@@ -1667,15 +1720,25 @@ function diplomaHTML(p){
     +'</div>'
     +'</article>';
 }
-function printCurrent(){
-  const p=currentP();if(!p)return;
-  document.getElementById('printArea').innerHTML=diplomaHTML(p);
-  window.print();
+function printDiplomaSheet(html){document.getElementById('printArea').innerHTML=html;window.print()}
+function printResultBlock(block){
+  const p=RESULT_P||currentP();if(!p)return;
+  if(blockAward(p,block)==null){toast('Этот блок ещё не пройден.','warn');return}
+  printDiplomaSheet(diplomaHTML(p,block));
+}
+function printAdminBlockDiploma(id,block){
+  const p=ADMIN_LIST.find(x=>x.id===id);if(!p)return;
+  if(blockAward(p,block)==null){toast('Этот блок ещё не пройден.','warn');return}
+  printDiplomaSheet(diplomaHTML(p,block));
 }
 function printAllDiplomas(){
   if(!ADMIN_LIST.length){toast('Список участников пуст.','warn');return}
-  document.getElementById('printArea').innerHTML=ADMIN_LIST.map(diplomaHTML).join('');
-  window.print();
+  let html='';
+  ADMIN_LIST.forEach(p=>{
+    ['kids','parents'].forEach(b=>{if(blockAward(p,b)!=null)html+=diplomaHTML(p,b)});
+  });
+  if(!html){toast('Нет пройденных блоков для дипломов.','warn');return}
+  printDiplomaSheet(html);
 }
 
 /* ===== admin auth ===== */
@@ -1777,13 +1840,21 @@ async function loadAdminData(){
     toast('Не удалось загрузить данные с сервера.','err');
   }
 }
-function panelBlockCell(score,date,total){
+function panelBlockCell(p,block,total){
+  const score=p[block];
   if(score==null)return '<td class="blk-cell"><span class="blk-empty">—</span></td>';
-  const aw=autoAwardBlock(score,total);
+  const date=block==='kids'?p.kidsDate:p.parentsDate;
+  const auto=autoAwardBlock(score,total);
+  const cur=(block==='kids'?p.customAwardKids:p.customAwardParents)||'';
+  const aw=blockAward(p,block)||auto;
+  let opts='<option value="auto"'+(cur?'':' selected')+'>Авто ('+esc(AW_NAMES[auto].toLowerCase())+')</option>';
+  Object.keys(AW_NAMES).forEach(k=>{opts+='<option value="'+k+'"'+(cur===k?' selected':'')+'>'+esc(AW_NAMES[k])+'</option>'});
   return '<td class="blk-cell">'
-    +'<span class="blk-score"><b>'+score+'</b> / '+total+'</span>'
-    +'<span class="blk-award '+aw+'">'+esc(AW_NAMES[aw])+'</span>'
-    +'<span class="sub">'+esc(date||'')+'</span>'
+    +'<span class="blk-top"><span class="blk-score"><b>'+score+'</b> / '+total+'</span>'
+    +'<span class="blk-award '+aw+'">'+esc(AW_NAMES[aw])+'</span></span>'
+    +'<select class="blk-select" aria-label="Диплом: '+esc(blockTitle(block))+'" onchange="setBlockAward(\''+esc(p.id)+'\',\''+block+'\',this.value)">'+opts+'</select>'
+    +'<div class="blk-foot"><span class="sub">'+esc(date||'')+'</span>'
+    +'<button type="button" class="blk-print" onclick="printAdminBlockDiploma(\''+esc(p.id)+'\',\''+block+'\')">Диплом PDF</button></div>'
     +'</td>';
 }
 function renderPanel(){
@@ -1794,25 +1865,17 @@ function renderPanel(){
     tb.innerHTML='';
     empty.textContent='Пока никто не прошёл викторину. Как только участники пройдут блоки, результаты появятся здесь автоматически.';
   }else{
-    let opts='';
-    Object.keys(AW_NAMES).forEach(k=>{opts+='<option value="'+k+'">'+AW_NAMES[k]+'</option>'});
     tb.innerHTML=ADMIN_LIST.map((p,i)=>{
-      const auto=autoAward(p);
-      const cur=p.customAward||'';
-      const sel='<select aria-label="Награда" onchange="setAward(\''+esc(p.id)+'\',this.value)">'
-        +'<option value="auto"'+(cur?'':' selected')+'>Авто ('+AW_NAMES[auto].toLowerCase()+')</option>'
-        +opts.replace('value="'+cur+'"','value="'+cur+'" selected')+'</select>';
       return '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td>'
-        +panelBlockCell(p.kids,p.kidsDate,KIDS.length)
-        +panelBlockCell(p.parents,p.parentsDate,PARENTS.length)
+        +panelBlockCell(p,'kids',KIDS.length)
+        +panelBlockCell(p,'parents',PARENTS.length)
         +'<td><b>'+pct(p)+'%</b><span class="sub">'+totalScore(p)+' из 20</span></td>'
-        +'<td>'+sel+'</td>'
         +'<td><button class="del" title="Удалить" onclick="delPart(\''+esc(p.id)+'\')">&#10005;</button></td></tr>';
     }).join('');
-    empty.textContent='Всего участников: '+n+'. Диплом за блок «Для детей» и диплом за блок «Для родителей» считаются отдельно; итоговый диплом — по общему результату.';
+    empty.textContent='Всего участников: '+n+'. У ребёнка и родителя свои дипломы: за блок «Для детей» и за блок «Для родителей». Каждый диплом можно выбрать, скачать и распечатать отдельно.';
   }
   const avg=n?Math.round(ADMIN_LIST.reduce((s,p)=>s+pct(p),0)/n):0;
-  const gold=ADMIN_LIST.filter(p=>award(p)==='gold').length;
+  const gold=ADMIN_LIST.reduce((s,p)=>s+(blockAward(p,'kids')==='gold'?1:0)+(blockAward(p,'parents')==='gold'?1:0),0);
   document.getElementById('statTotal').textContent=n;
   document.getElementById('statAvg').textContent=avg+'%';
   document.getElementById('statGold').textContent=gold;
@@ -1838,13 +1901,13 @@ async function manualAdd(){
     toast('Участник добавлен.','ok');
   }catch(e){toast('Нет связи с сервером.','err')}
 }
-async function setAward(id,val){
+async function setBlockAward(id,block,val){
   const awardVal=(val==='auto')?null:val;
   try{
-    const ok=await rpc('gto_admin_set_award',{p_pass:ADMIN_PASS,p_id:id,p_award:awardVal});
-    if(!ok){toast('Не удалось изменить награду.','err');await loadAdminData();return}
+    const ok=await rpc('gto_admin_set_block_award',{p_pass:ADMIN_PASS,p_id:id,p_block:block,p_award:awardVal});
+    if(!ok){toast('Не удалось изменить диплом.','err');await loadAdminData();return}
     const p=ADMIN_LIST.find(x=>x.id===id);
-    if(p)p.customAward=awardVal;
+    if(p){if(block==='kids')p.customAwardKids=awardVal;else p.customAwardParents=awardVal}
     renderPanel();
   }catch(e){toast('Нет связи с сервером.','err');await loadAdminData()}
 }
@@ -1890,10 +1953,11 @@ document.getElementById('orgDate').addEventListener('change',saveOrg);
 /* ===== Excel CSV export ===== */
 function exportExcel(){
   if(!ADMIN_LIST.length){toast('Список участников пуст.','warn');return}
-  const rows=[['№','Участник','Баллы «Для детей»','Баллы «Для родителей»','Всего баллов','Результат, %','Награда','Дата последнего прохождения']];
+  const rows=[['№','Участник','Баллы «Для детей»','Диплом «Для детей»','Баллы «Для родителей»','Диплом «Для родителей»','Всего баллов','Результат, %','Дата последнего прохождения']];
   ADMIN_LIST.forEach((p,i)=>{
-    const d=p.parentsDate||p.kidsDate||'';
-    rows.push([i+1,p.name,p.kids==null?'':p.kids,p.parents==null?'':p.parents,totalScore(p),pct(p)+'%',AW_NAMES[award(p)],d]);
+    const d=p.parentsDate&&p.kidsDate?(p.parentsDate>p.kidsDate?p.parentsDate:p.kidsDate):(p.parentsDate||p.kidsDate||'');
+    const ak=blockAward(p,'kids'),ap=blockAward(p,'parents');
+    rows.push([i+1,p.name,p.kids==null?'':p.kids,ak?AW_NAMES[ak]:'',p.parents==null?'':p.parents,ap?AW_NAMES[ap]:'',totalScore(p),pct(p)+'%',d]);
   });
   const csv='\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});

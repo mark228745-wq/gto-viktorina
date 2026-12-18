@@ -84,6 +84,33 @@ h1,h2,h3{font-family:var(--font-head);color:var(--ink)}
 }
 .start-card input:focus{border-bottom-color:var(--blue)!important}
 .start-card input::placeholder{color:#9ba6b5;font-weight:400}
+.mode-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.mode-pick-btn{
+  position:relative;display:flex;align-items:center;gap:9px;text-align:left;cursor:pointer;
+  border:1.5px solid #e4e9f0;background:#f8faff;border-radius:12px;padding:10px 24px 10px 10px;
+  font-family:inherit;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s,transform .15s;
+  min-width:0;
+}
+.mode-pick-btn:hover{border-color:#b8c9f4;transform:translateY(-1px)}
+.mode-pick-btn.active{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(36,86,216,.1)}
+.mode-pick-btn[data-mode="parents"]:hover{border-color:#f2a69b}
+.mode-pick-btn[data-mode="parents"].active{border-color:var(--red);box-shadow:0 0 0 3px rgba(240,90,72,.1)}
+.mp-icon{
+  width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--blue-soft);color:var(--blue);font:800 17px/1 var(--font-head);overflow:hidden;
+}
+.mp-icon svg{width:28px;height:28px;display:block}
+.mode-pick-btn[data-mode="parents"] .mp-icon{background:var(--red-soft);color:var(--red)}
+.mp-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mp-text b{font:800 13px/1.2 var(--font-head);letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-text small{font-size:9.5px;line-height:1.3;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-check{
+  position:absolute;right:7px;top:7px;width:16px;height:16px;border-radius:50%;
+  display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;
+  background:var(--blue);opacity:0;transform:scale(.7);transition:opacity .15s,transform .15s;
+}
+.mode-pick-btn[data-mode="parents"] .mp-check{background:var(--red)}
+.mode-pick-btn.active .mp-check{opacity:1;transform:none}
 .start-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
 .start-card-bottom>span{font-size:10.5px;color:#929cab;line-height:1.4}
 .primary-btn{
@@ -350,13 +377,26 @@ input:focus,select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0
 .add-box{display:none;border:1.5px dashed #cbd5e1;border-radius:14px;padding:15px;margin-top:14px;background:#f8fafc}
 .add-box.show{display:block}
 .table-wrap{overflow-x:auto;margin-top:16px;border:1px solid #e8edf5;border-radius:14px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
 th{background:var(--navy);color:#fff;padding:11px 10px;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:nth-child(even) td{background:#fbfcfe}
 tbody tr:hover td{background:#f5f8ff}
 td .sub{display:block;color:#94a3b8;font-size:10.5px;margin-top:2px;white-space:nowrap}
+.blk-cell{min-width:150px}
+.blk-score{display:block;font-size:11.5px;color:#7a8798;white-space:nowrap}
+.blk-score b{font:800 14px/1.2 var(--font-head);color:var(--ink)}
+.blk-award{
+  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:2px 8px;
+  border-radius:999px;font-size:10px;font-weight:800;line-height:1.45;white-space:nowrap;
+}
+.blk-award::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.blk-award.gold{background:#fff7dd;color:#966800;border:1px solid #f3dda0}
+.blk-award.silver{background:#f1f5f9;color:#4f5e70;border:1px solid #d8e0ea}
+.blk-award.bronze{background:#fff0e4;color:#985023;border:1px solid #f2d0b5}
+.blk-award.part{background:#eef7e8;color:#48773a;border:1px solid #cfe6c1}
+.blk-empty{color:#a5b0bf}
 td select{padding:7px 9px;border-radius:9px;border:1px solid #dbe3ee;font-size:11.5px;background:#fff;width:auto;min-width:140px}
 .del{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:11.5px;font-weight:800;transition:background .15s}
 .del:hover{background:#fee2e2}
@@ -458,6 +498,15 @@ body.kids-mode .hero-facts i{background:#e6d8c7}
 body.kids-mode .start-card{border-color:#f1e4ce;box-shadow:0 14px 40px rgba(120,89,32,.07)}
 body.kids-mode .start-card label{color:#8e839d}
 body.kids-mode .start-card input{color:#30294a;border-bottom-color:#f1e4ce!important}
+body.kids-mode .mode-pick-btn{background:#fffaf0;border-color:#f1e4ce}
+body.kids-mode .mode-pick-btn.active{border-color:#7652dc;background:#fff;box-shadow:0 0 0 3px rgba(118,82,220,.14)}
+body.kids-mode .mode-pick-btn[data-mode="parents"].active{border-color:#ff795d;box-shadow:0 0 0 3px rgba(255,121,93,.14)}
+body.kids-mode .mp-icon{background:#f0eaff;color:#7652dc}
+body.kids-mode .mode-pick-btn[data-mode="parents"] .mp-icon{background:#ffe9e2;color:#ff795d}
+body.kids-mode .mp-check{background:#7652dc}
+body.kids-mode .mode-pick-btn[data-mode="parents"] .mp-check{background:#ff795d}
+body.kids-mode .mp-text b{color:#30294a}
+body.kids-mode .mp-text small{color:#8b8296}
 body.kids-mode .start-card-bottom>span{color:#9a90a5}
 body.kids-mode .primary-btn{background:#7652dc;border-color:#7652dc;border-radius:13px;box-shadow:0 7px 17px rgba(118,82,220,.24)}
 body.kids-mode .primary-btn:hover:not(:disabled){background:#6744cc;border-color:#6744cc}
@@ -599,6 +648,13 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
   .hero-facts i{display:none}
   .start-card{width:100%;padding:16px;border-radius:14px;max-width:none}
   .start-card input{font-size:16px!important}
+  .mode-pick{gap:8px;margin-bottom:14px}
+  .mode-pick-btn{padding:8px 21px 8px 8px;gap:7px;border-radius:11px}
+  .mp-icon{width:28px;height:28px;flex:0 0 28px;border-radius:8px;font-size:14px}
+  .mp-icon svg{width:23px;height:23px}
+  .mp-text b{font-size:11.5px}
+  .mp-text small{display:none}
+  .mp-check{right:5px;top:5px;width:14px;height:14px;font-size:8px}
   .start-card-bottom{flex-direction:column;align-items:stretch;gap:12px}
   .start-card-bottom>span{font-size:10px}
   .start-card-bottom .primary-btn{width:100%;justify-content:space-between;min-height:48px;padding:13px 17px}
@@ -803,8 +859,8 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
   </nav>
   <div class="header-actions">
     <div class="mode-switch" role="group" aria-label="Режим викторины">
-      <button type="button" id="modeAdult" class="active" aria-pressed="true" onclick="switchMode('parents')">Для взрослых</button>
-      <button type="button" id="modeKids" aria-pressed="false" onclick="switchMode('kids')">Детский режим ✦</button>
+      <button type="button" id="modeAdult" class="active" aria-pressed="true" onclick="switchMode('parents')">Для родителя</button>
+      <button type="button" id="modeKids" aria-pressed="false" onclick="switchMode('kids')">Для ребёнка ✦</button>
     </div>
     <button type="button" class="organizer-link" onclick="openPanel()">Организатор ↗</button>
   </div>
@@ -824,6 +880,18 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
           <span><b>1</b> именной диплом</span>
         </div>
         <div class="start-card">
+          <div class="mode-pick" role="group" aria-label="Выберите режим викторины">
+            <button type="button" class="mode-pick-btn" id="pickKids" data-mode="kids" onclick="selectBlock('kids')" aria-pressed="false">
+              <span class="mp-icon" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#m-bunny"></use></svg></span>
+              <span class="mp-text"><b>Для ребёнка</b><small>10 вопросов о спорте</small></span>
+              <span class="mp-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="mode-pick-btn active" id="pickParents" data-mode="parents" onclick="selectBlock('parents')" aria-pressed="true">
+              <span class="mp-icon" aria-hidden="true">★</span>
+              <span class="mp-text"><b>Для родителя</b><small>10 вопросов об истории ГТО</small></span>
+              <span class="mp-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
           <label for="nameInput">КАК ВАС ЗОВУТ?</label>
           <input type="text" id="nameInput" placeholder="Имя ребёнка и родителя" autocomplete="off" onkeydown="if(event.key==='Enter')startSelected()">
           <div class="start-card-bottom">
@@ -1043,7 +1111,7 @@ body.kids-mode .kids-confetti{display:block;position:absolute;left:0;right:0;top
 
           <div class="table-wrap">
             <table>
-              <thead><tr><th>№</th><th>Участник</th><th>Для детей</th><th>Для родителей</th><th>Результат</th><th>Награда</th><th></th></tr></thead>
+              <thead><tr><th>№</th><th>Участник</th><th>Для детей</th><th>Для родителей</th><th>Результат</th><th>Итоговый диплом</th><th></th></tr></thead>
               <tbody id="tbody"></tbody>
             </table>
           </div>
@@ -1209,6 +1277,9 @@ function syncModeButtons(){
   const ck=document.getElementById('cardKids'),cp=document.getElementById('cardParents');
   if(ck)ck.classList.toggle('selected',kids);
   if(cp)cp.classList.toggle('selected',!kids);
+  const pk=document.getElementById('pickKids'),pp=document.getElementById('pickParents');
+  if(pk){pk.classList.toggle('active',kids);pk.setAttribute('aria-pressed',String(kids))}
+  if(pp){pp.classList.toggle('active',!kids);pp.setAttribute('aria-pressed',String(!kids))}
   const lbl=document.getElementById('selectedBlockLabel');
   if(lbl)lbl.textContent=kids?'для детей':'для родителей';
 }
@@ -1253,9 +1324,17 @@ function selectBlock(block){
   PREVIEW_MODE=block==='kids'?'kids':'parents';
   if(!document.getElementById('screen-home').classList.contains('active'))resetName();
   else applyPreview();
+  const focusName=()=>{const inp=document.getElementById('nameInput');if(inp)try{inp.focus({preventScroll:true})}catch(e){inp.focus()}};
   const card=document.querySelector('.start-card');
-  if(card)card.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});
-  setTimeout(()=>{const inp=document.getElementById('nameInput');if(inp)try{inp.focus({preventScroll:true})}catch(e){inp.focus()}},reduced()?0:320);
+  if(card){
+    const r=card.getBoundingClientRect();
+    if(r.top<0||r.bottom>window.innerHeight){
+      card.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});
+      setTimeout(focusName,reduced()?0:320);
+      return;
+    }
+  }
+  focusName();
 }
 function startSelected(){startName(PREVIEW_MODE)}
 function navHome(e){
@@ -1319,7 +1398,9 @@ function pct(p){
   return done?Math.round(tot/(done*10)*100):0;
 }
 function totalScore(p){let t=0;if(p.kids!=null)t+=p.kids;if(p.parents!=null)t+=p.parents;return t}
-function autoAward(p){const x=pct(p);return x>=90?'gold':(x>=70?'silver':(x>=50?'bronze':'part'))}
+function autoAwardPct(x){return x>=90?'gold':(x>=70?'silver':(x>=50?'bronze':'part'))}
+function autoAward(p){return autoAwardPct(pct(p))}
+function autoAwardBlock(score,total){return score==null?null:autoAwardPct(Math.round(score/total*100))}
 function award(p){return p.customAward||autoAward(p)}
 const AW_NAMES={gold:'Диплом победителя',silver:'Диплом призёра (серебро)',bronze:'Диплом призёра (бронза)',part:'Грамота участника',thanks:'Благодарность'};
 const AW_TITLES={gold:'ДИПЛОМ ПОБЕДИТЕЛЯ',silver:'ДИПЛОМ ПРИЗЁРА',bronze:'ДИПЛОМ ПРИЗЁРА',part:'ГРАМОТА УЧАСТНИКА',thanks:'БЛАГОДАРНОСТЬ'};
@@ -1696,6 +1777,15 @@ async function loadAdminData(){
     toast('Не удалось загрузить данные с сервера.','err');
   }
 }
+function panelBlockCell(score,date,total){
+  if(score==null)return '<td class="blk-cell"><span class="blk-empty">—</span></td>';
+  const aw=autoAwardBlock(score,total);
+  return '<td class="blk-cell">'
+    +'<span class="blk-score"><b>'+score+'</b> / '+total+'</span>'
+    +'<span class="blk-award '+aw+'">'+esc(AW_NAMES[aw])+'</span>'
+    +'<span class="sub">'+esc(date||'')+'</span>'
+    +'</td>';
+}
 function renderPanel(){
   const tb=document.getElementById('tbody');
   const empty=document.getElementById('panelEmpty');
@@ -1713,13 +1803,13 @@ function renderPanel(){
         +'<option value="auto"'+(cur?'':' selected')+'>Авто ('+AW_NAMES[auto].toLowerCase()+')</option>'
         +opts.replace('value="'+cur+'"','value="'+cur+'" selected')+'</select>';
       return '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td>'
-        +'<td>'+(p.kids!=null?p.kids+' / 10<span class="sub">'+esc(p.kidsDate||'')+'</span>':'—')+'</td>'
-        +'<td>'+(p.parents!=null?p.parents+' / 10<span class="sub">'+esc(p.parentsDate||'')+'</span>':'—')+'</td>'
+        +panelBlockCell(p.kids,p.kidsDate,KIDS.length)
+        +panelBlockCell(p.parents,p.parentsDate,PARENTS.length)
         +'<td><b>'+pct(p)+'%</b><span class="sub">'+totalScore(p)+' из 20</span></td>'
         +'<td>'+sel+'</td>'
         +'<td><button class="del" title="Удалить" onclick="delPart(\''+esc(p.id)+'\')">&#10005;</button></td></tr>';
     }).join('');
-    empty.textContent='Всего участников: '+n+'.';
+    empty.textContent='Всего участников: '+n+'. Диплом за блок «Для детей» и диплом за блок «Для родителей» считаются отдельно; итоговый диплом — по общему результату.';
   }
   const avg=n?Math.round(ADMIN_LIST.reduce((s,p)=>s+pct(p),0)/n):0;
   const gold=ADMIN_LIST.filter(p=>award(p)==='gold').length;

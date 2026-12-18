@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a80f25">
+<title>Викторина ГТО — для детей и родителей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#c1122b;--red-dark:#8e0c1e;--red-soft:#fff1f3;
+  --gold:#f0b429;--gold-dark:#c98a0c;
+  --ink:#1b1f2a;--muted:#6c7280;--line:#eae2d7;
+  --bg:#f7f2ea;--card:#ffffff;
+  --green:#1f8a52;--green-dark:#166d3f;
+  --orange:#d9661f;--orange-dark:#a94a11;
+  --blue:#3b6ea8;
+  --radius:24px;
+  --shadow:0 22px 55px rgba(62,37,17,.10),0 2px 8px rgba(62,37,17,.05);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope','Segoe UI',Verdana,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 8% -10%,rgba(193,18,43,.14),transparent 60%),
+    radial-gradient(820px 500px at 100% 0%,rgba(240,180,41,.20),transparent 55%),
+    linear-gradient(160deg,#fbf7f1 0%,#f8f1e9 55%,#f1f5fb 100%);
+  min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(150,30,30,.10) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%);
+}
+#app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:24px 18px 56px}
+.hero{display:flex;align-items:center;gap:18px;padding:8px 4px 24px}
+.emblem{
+  width:76px;height:76px;border-radius:22px;flex-shrink:0;
+  background:linear-gradient(145deg,#e01b36,#8f0b1e);
+  color:#ffd75e;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 14px 28px rgba(193,18,43,.32),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.2);
+  position:relative;overflow:hidden;
+}
+.emblem::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,215,94,.45);border-radius:16px;pointer-events:none}
+.emblem .star{font-size:22px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.emblem .gto{font-weight:800;font-size:18px;letter-spacing:1.5px;line-height:1.15}
+.hero-text h1{font-size:clamp(22px,4.4vw,34px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+.hero-text h1 span{color:var(--red)}
+.hero-text p{font-size:14px;color:var(--muted);margin-top:5px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--red-dark);background:var(--red-soft);border:1px solid rgba(193,18,43,.15);
+  padding:5px 10px;border-radius:999px;
+}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.9);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:18px;
+  backdrop-filter:blur(8px);
+}
+.home-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.home-grid .card{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:700;color:#4b5262;margin:0 0 7px;letter-spacing:.01em}
+input[type=text],input[type=date],input[type=url],input[type=password],select{
+  width:100%;padding:13px 15px;border:1.5px solid #e3d9cb;border-radius:14px;
+  font-family:inherit;font-size:16px;color:var(--ink);background:#fffdf9;outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+input::placeholder{color:#a8a29b}
+input:focus,select:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(193,18,43,.10)}
+.hint{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:7px}
+.home-buttons{display:flex;flex-direction:column;gap:11px;margin-top:20px}
+.big{
+  display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:none;
+  border-radius:17px;font-family:inherit;font-size:16px;font-weight:800;color:#fff;
+  cursor:pointer;text-align:left;transition:transform .16s,box-shadow .16s,filter .16s;
+  position:relative;overflow:hidden;
+}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 55%);pointer-events:none}
+.big:hover{transform:translateY(-2px);filter:saturate(1.07)}
+.big:active{transform:translateY(0)}
+.big.kids{background:linear-gradient(135deg,#29955b,#14683a);box-shadow:0 12px 24px rgba(31,138,82,.28)}
+.big.parents{background:linear-gradient(135deg,#e0742a,#b04c0e);box-shadow:0 12px 24px rgba(217,102,31,.28)}
+.big .big-icon{
+  width:42px;height:42px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;
+  background:rgba(255,255,255,.18);font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.big .big-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.big .big-text small{font-size:12px;font-weight:600;opacity:.82;letter-spacing:.01em}
+.big .arrow{font-size:20px;opacity:.8;font-weight:600}
+.admin-link{
+  width:100%;margin-top:4px;padding:13px 16px;border-radius:15px;cursor:pointer;
+  border:1.5px solid #d9d2c7;background:#fbf8f3;color:#4b5262;font-family:inherit;
+  font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.admin-link:hover{background:#fff;border-color:#c8bfb2;color:var(--ink)}
+.admin-link .lock{font-size:15px}
+.info-card{background:linear-gradient(155deg,#fff9ef,#fff3f0);border:1px solid #f2e2d2}
+.info-card h3{font-size:17px;margin-bottom:12px;letter-spacing:-.01em}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-num{
+  width:28px;height:28px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(145deg,#d41835,#9d0f22);color:#fff;font-weight:800;font-size:13px;
+  box-shadow:0 5px 12px rgba(193,18,43,.22);
+}
+.step p{font-size:13.5px;line-height:1.45;color:#4c4f5a}
+.step p b{color:var(--ink)}
+.info-note{
+  margin-top:16px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(193,18,43,.10);font-size:12.5px;line-height:1.5;color:#6a5a52;
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid #eedfd2;color:#7b5d4b}
+.chip.gold{background:#fff6dd;border-color:#f2d99c;color:#94660a}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.qbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#f7f1e9;font-weight:700;color:#5a4a40;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qscore{font-weight:800;color:var(--red-dark);background:var(--red-soft);padding:5px 11px;border-radius:999px;font-size:12px;white-space:nowrap}
+.progress{height:10px;background:#f0e8df;border-radius:999px;overflow:hidden;margin-bottom:20px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--red),#f08a2e);width:0;transition:width .35s ease;border-radius:999px;box-shadow:0 0 10px rgba(240,138,46,.4)}
+.qtext{font-size:clamp(18px,3vw,22px);font-weight:800;line-height:1.35;margin-bottom:16px;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  width:100%;text-align:left;padding:14px 16px;border:1.5px solid #e5dbce;border-radius:15px;
+  background:#fff;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--ink);
+  cursor:pointer;transition:.16s;display:flex;align-items:center;gap:12px;line-height:1.35;
+}
+.opt .opt-letter{
+  width:28px;height:28px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  background:#f5efe7;color:#7a6b60;font-size:12px;font-weight:800;transition:.16s;
+}
+.opt:hover:not(:disabled){border-color:var(--red);background:#fff8f7;transform:translateX(2px)}
+.opt:hover:not(:disabled) .opt-letter{background:var(--red);color:#fff}
+.opt.correct{border-color:var(--green);background:#eaf8ef;color:#145c37;font-weight:800}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:#c0392b;background:#fdeeed;color:#8e1e16;font-weight:800}
+.opt.wrong .opt-letter{background:#c0392b;color:#fff}
+.opt:disabled{cursor:default;opacity:.9}
+.fb{margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14px;line-height:1.5;display:none}
+.fb.ok{display:block;background:#eaf8ef;border:1px solid #b7e4c9;color:#155c38}
+.fb.no{display:block;background:#fdeeed;border:1px solid #f2c1bb;color:#7e1a13}
+.next{
+  margin-top:16px;padding:12px 28px;border:none;border-radius:13px;background:linear-gradient(135deg,#d41835,#a30d22);
+  color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;display:none;
+  box-shadow:0 10px 20px rgba(193,18,43,.24);transition:transform .15s,filter .15s;
+}
+.next:hover{transform:translateY(-1px);filter:brightness(1.05)}
+
+/* medals */
+.medal{
+  width:118px;height:118px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;box-shadow:0 12px 24px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);
+  position:relative;
+}
+.medal::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.45);border-radius:50%}
+.medal span{display:block;text-align:center;font-size:15px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.25);position:relative;z-index:1}
+.medal.gold{background:radial-gradient(circle at 35% 28%,#ffe596,#d6a116 68%,#b07d0b)}
+.medal.silver{background:radial-gradient(circle at 35% 28%,#f0f4f8,#93a0ae 68%,#6f7c8a)}
+.medal.bronze{background:radial-gradient(circle at 35% 28%,#e8b187,#a85f2f 68%,#85451e)}
+.medal.part{background:radial-gradient(circle at 35% 28%,#a9d0ef,#4b7cb3 68%,#345f91)}
+.medal.thanks{background:radial-gradient(circle at 35% 28%,#bca8e8,#6f55b5 68%,#554092)}
+.res-line{font-size:clamp(19px,3vw,23px);font-weight:800;margin:16px 0 5px;text-align:center;letter-spacing:-.01em}
+.res-sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:8px}
+.res-ready{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#8a5b00;
+  background:#fff5da;border:1px solid #f1d68f;padding:6px 12px;border-radius:999px;margin:4px 0 16px;
+}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{
+  padding:12px 18px;border:none;border-radius:13px;cursor:pointer;font-family:inherit;
+  font-size:14px;font-weight:700;background:#f2ede5;color:#3d3b47;transition:.16s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn:hover{background:#e9e1d6;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#d41835,#a30d22);color:#fff;box-shadow:0 10px 20px rgba(193,18,43,.22)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.green{background:linear-gradient(135deg,#29955b,#14683a);color:#fff;box-shadow:0 10px 20px rgba(31,138,82,.2)}
+.btn.green:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;border:1.5px solid #e1d8cc;color:#4b5262}
+.btn.small{font-size:12.5px;padding:9px 13px;border-radius:11px}
+.btn.danger{background:#fdecea;color:#a31f15;border:1px solid #f4c8c2}
+.btn.danger:hover{background:#fbdcd8}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+
+/* panel */
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{color:var(--red-dark);font-size:clamp(20px,3vw,26px);letter-spacing:-.02em}
+.panel-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.secure-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#166d3f;background:#eaf8ef;border:1px solid #bfe7cd;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:linear-gradient(160deg,#fffaf2,#fff);border:1px solid #efe4d6;border-radius:16px;padding:13px 14px}
+.stat .s-val{font-size:22px;font-weight:800;color:var(--red-dark);letter-spacing:-.02em;line-height:1.1}
+.stat .s-lab{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel-tools{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 0}
+.table-wrap{overflow-x:auto;margin-top:16px;border:1px solid #eee4d8;border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:700px}
+th{background:linear-gradient(135deg,#a50f23,#7f0a1a);color:#fff;padding:11px 10px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+th:first-child{border-radius:14px 0 0 0}
+th:last-child{border-radius:0 14px 0 0}
+td{padding:10px;border-bottom:1px solid #f1e9df;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fcf9f4}
+tbody tr:hover td{background:#fff6f4}
+td .sub{display:block;color:#9b948b;font-size:11px;margin-top:2px;white-space:nowrap}
+td select{padding:7px 9px;border-radius:10px;border:1px solid #ded4c7;font-size:12px;background:#fff;width:auto;min-width:130px}
+.del{background:#fdecea;color:#a31f15;border:1px solid #f4c8c2;border-radius:9px;padding:6px 9px;cursor:pointer;font-size:12px;font-weight:800;transition:.15s}
+.del:hover{background:#fbd8d3}
+.add-box{display:none;border:1.5px dashed #d9cabb;border-radius:16px;padding:15px;margin-top:14px;background:#fcf9f4}
+.add-box.show{display:block}
+.empty-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.section-title{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.qr-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.qr-row input{flex:1;min-width:240px}
+.qr-out{margin-top:16px}
+.qr-result{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fbf7f1;border:1px solid #efe4d6;border-radius:18px;padding:16px}
+.qr-result img{border:7px solid #a50f23;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(165,15,35,.15);max-width:100%;height:auto}
+.qr-text{font-size:13px;color:#5d616c;max-width:300px;line-height:1.55}
+.qr-text b{color:var(--ink)}
+#panelDiplomas{display:none}
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(25,15,10,.48);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex;animation:modalFade .2s ease both}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+.modal-box{background:#fff;border-radius:22px;padding:26px;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:modalPop .24s ease both}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:21px;margin-bottom:13px}
+.modal-box h3{font-size:19px;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.modal-box p.modal-sub{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.modal-box label{margin-top:10px}
+.pw-err{color:#b02118;font-size:12.5px;font-weight:600;margin-top:8px;display:none}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toast-wrap{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,460px);pointer-events:none}
+.toast{
+  padding:11px 16px;border-radius:13px;font-size:13px;font-weight:700;line-height:1.35;
+  background:#1f2430;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.24);
+  animation:toastIn .25s ease both;max-width:100%;text-align:center;
+}
+.toast.ok{background:#17653c}
+.toast.err{background:#a31f15}
+.toast.warn{background:#8a5b00}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* diploma preview */
+.dip-scale{width:100%;display:flex;justify-content:center;overflow:hidden}
+.dip-holder{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 12px 28px rgba(60,35,15,.12)}
+.dip-holder .diploma{position:absolute;top:0;left:0;transform-origin:top left}
+#printArea{display:none}
+
+/* DIPLOMA A4 landscape — макет из diplomy_gto.html */
+.diploma{
+  width:1122.5px;height:793.7px;background:#fffdf8;color:#2b2b2b;position:relative;
+  display:flex;flex-direction:column;align-items:center;padding:16mm 18mm 12mm;text-align:center;
+  border:4px solid #C9932B;outline:2px solid #1F3B73;outline-offset:-14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.18);
+  font-family:"PT Sans",Arial,sans-serif;line-height:1.5;
+  page-break-after:always;break-after:page;overflow:hidden;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.diploma:last-child{page-break-after:auto;break-after:auto}
+.dip-holder .diploma{position:absolute;top:0;left:0;transform-origin:top left;box-shadow:none}
+.dip-corner{position:absolute;width:34px;height:34px;border:3px solid #C9932B}
+.dip-corner.tl{top:8px;left:8px;border-right:none;border-bottom:none}
+.dip-corner.tr{top:8px;right:8px;border-left:none;border-bottom:none}
+.dip-corner.bl{bottom:8px;left:8px;border-right:none;border-top:none}
+.dip-corner.br{bottom:8px;right:8px;border-left:none;border-top:none}
+.dip-organization{font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#1F3B73;font-weight:700;min-height:22px}
+.dip-organization span{color:#6b6b66;font-weight:400;text-transform:none;letter-spacing:0}
+.dip-badge{width:118px;margin:8px 0 2px}
+.dip-word{font-family:Georgia,"Times New Roman",serif;font-size:64px;font-weight:700;letter-spacing:.14em;color:#1F3B73;margin-top:2px;line-height:1.2}
+.dip-subtitle{font-family:Georgia,serif;font-style:italic;font-size:23px;color:#B01B2E;margin-top:2px}
+.dip-flourish{width:230px;height:10px;margin:10px 0 4px}
+.dip-lead{font-size:19px;font-style:italic;color:#6b6b66;margin-top:6px}
+.dip-tagline{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#C9932B;font-weight:700;margin-top:4px}
+.dip-person{font-family:Georgia,serif;font-weight:700;font-size:46px;color:#B01B2E;margin-top:6px;line-height:1.15;padding:0 30px;overflow-wrap:anywhere}
+.dip-person.long{font-size:34px}
+.dip-desc{font-family:Georgia,serif;font-size:20px;color:#2b2b2b;max-width:700px;margin-top:14px;line-height:1.45}
+.dip-bottom2{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:16.5px;color:#2b2b2b;padding:0 6mm}
+.dip-sig{display:inline-block;min-width:210px;border-bottom:1.5px solid #7a746a}
+.dip-medal-svg{position:absolute;right:10mm;bottom:22mm;width:104px}
+/* печать дипломов */
+#printArea{display:none}
+
+@media(max-width:760px){
+  #app{padding:16px 12px 42px}
+  .hero{gap:13px;padding:4px 2px 18px}
+  .emblem{width:60px;height:60px;border-radius:18px}
+  .emblem .star{font-size:17px}
+  .emblem .gto{font-size:14px}
+  .hero-text p{font-size:12.5px}
+  .card{padding:19px;border-radius:20px}
+  .home-grid{grid-template-columns:1fr}
+  .settings{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:1/-1}
+  .big{padding:14px;font-size:15px}
+  .big .big-icon{width:38px;height:38px;font-size:18px}
+  .panel-head{margin-bottom:14px}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .stat:last-child{grid-column:auto}
+  .btn{font-size:13px;padding:11px 14px}
+}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{width:297mm;min-height:210mm;background:#fff!important;margin:0!important;padding:0!important}
+  body::before{display:none!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;position:static!important;min-height:0!important}
+  #printArea .diploma{
+    width:297mm!important;height:210mm!important;margin:0!important;
+    transform:none!important;border-width:5px!important;box-shadow:none!important;
+    page-break-after:always;break-after:page;
+  }
+  #printArea .diploma:last-child{page-break-after:auto;break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hero">
+    <div class="emblem" aria-hidden="true"><div class="star">&#9733;</div><div class="gto">ГТО</div></div>
+    <div class="hero-text">
+      <h1>Викторина <span>«Готов к труду и обороне!»</span></h1>
+      <p>Для детей и родителей — вместе весело отвечать!</p>
+      <div class="hero-badge">★ Интерактивная викторина</div>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="screen active" id="screen-home">
+    <div class="home-grid">
+      <div class="card">
+        <label for="nameInput">Представьтесь, пожалуйста</label>
+        <input type="text" id="nameInput" placeholder="Имя ребёнка (или ребёнок + родитель)" autocomplete="off">
+        <div class="hint">Например: «Иванова Маша и мама»</div>
+        <div class="home-buttons">
+          <button class="big kids" onclick="startName('kids')">
+            <span class="big-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="big-text"><b>Викторина для детей</b><small>10 весёлых вопросов о спорте и ГТО</small></span>
+            <span class="arrow">&#8594;</span>
+          </button>
+          <button class="big parents" onclick="startName('parents')">
+            <span class="big-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg></span>
+            <span class="big-text"><b>Викторина для родителей</b><small>10 вопросов об истории комплекса ГТО</small></span>
+            <span class="arrow">&#8594;</span>
+          </button>
+          <button class="admin-link" onclick="openPanel()"><span class="lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span> Панель организатора &middot; вход по паролю</button>
+        </div>
+      </div>
+      <div class="card info-card">
+        <h3>Как это работает</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><p><b>Впишите имя</b> и выберите блок — для детей или для родителей.</p></div>
+          <div class="step"><div class="step-num">2</div><p><b>Ответьте на 10 вопросов.</b> Сразу увидите правильный ответ и пояснение.</p></div>
+          <div class="step"><div class="step-num">3</div><p><b>Получите диплом</b> — его можно распечатать или сохранить в PDF.</p></div>
+        </div>
+        <div class="chips">
+          <span class="chip">2 блока</span>
+          <span class="chip">20 вопросов</span>
+          <span class="chip gold">Диплом сразу</span>
+        </div>
+        <div class="info-note">Очки за два блока складываются в один общий результат. Пройдите оба блока — диплом обновится автоматически.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ВИКТОРИНЫ -->
+  <section class="screen" id="screen-quiz">
+    <div class="card">
+      <div class="qhead">
+        <span class="qbadge" id="qWho"></span>
+        <span class="qscore" id="qScore"></span>
+      </div>
+      <div class="progress"><div id="qProg"></div></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="next" id="nextBtn" onclick="nextQ()">Дальше &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <section class="screen" id="screen-result">
+    <div class="card" style="text-align:center">
+      <div id="resMedal"></div>
+      <div class="res-line" id="resLine"></div>
+      <div class="res-sub" id="resSub"></div>
+      <div><span class="res-ready">&#10003; Ваш диплом уже готов!</span></div>
+      <div id="diplomaPreview"></div>
+      <div class="actions">
+        <button class="btn primary" onclick="printCurrent()">Печать диплома / сохранить в PDF</button>
+        <button class="btn green" id="otherBlockBtn" onclick="goOtherBlock()"></button>
+        <button class="btn ghost" onclick="resetName()">Пройти за другого участника</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПАНЕЛЬ ОРГАНИЗАТОРА -->
+  <section class="screen" id="screen-panel">
+    <div class="card">
+      <div class="panel-head">
+        <div>
+          <h2>Панель организатора</h2>
+          <p>Результаты сохраняются в облаке и собираются со всех устройств.</p>
+        </div>
+        <span class="secure-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Защищено паролем</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="s-val" id="statTotal">0</div><div class="s-lab">Участников</div></div>
+        <div class="stat"><div class="s-val" id="statAvg">0%</div><div class="s-lab">Средний результат</div></div>
+        <div class="stat"><div class="s-val" id="statGold">0</div><div class="s-lab">Золотых дипломов</div></div>
+      </div>
+
+      <div class="settings">
+        <div><label for="orgName">Название детского сада (на дипломах)</label><input type="text" id="orgName" placeholder='МДОБУ «Новосаратовский ДСКВ №1»' value='МДОБУ "Новосаратовский ДСКВ №1"'></div>
+        <div><label for="orgDate">Дата награждения</label><input type="date" id="orgDate"></div>
+      </div>
+      <div class="hint">Данные сохраняются в облаке и подставятся во все дипломы, включая те, что участники получают сами.</div>
+
+      <div class="panel-tools">
+        <button class="btn green" onclick="printAllDiplomas()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Сформировать дипломы и печать</button>
+        <button class="btn primary" onclick="exportExcel()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg> Выгрузить список в Excel</button>
+        <button class="btn ghost" onclick="toggleAdd()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Добавить участника вручную</button>
+        <button class="btn ghost" onclick="changePass()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9 2 2-1.5 1.5 1.5 1.5-2.5 2.5-1.5-1.5-1.5 1.5"/></svg> Сменить пароль</button>
+        <button class="btn danger small" onclick="clearAll()">Очистить список</button>
+        <button class="btn small" onclick="reloadAdmin()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Обновить</button>
+        <button class="btn small" onclick="goHome()">&#8592; На главную</button>
+      </div>
+
+      <div class="add-box" id="addForm">
+        <div class="settings">
+          <div><label for="addName">Имя участника</label><input type="text" id="addName" placeholder="Иванова Маша"></div>
+          <div><label for="addScores">Баллы через запятую: дети, родители</label><input type="text" id="addScores" placeholder="например: 9, 8 (пусто, если блок не пройден)"></div>
+        </div>
+        <div class="panel-tools" style="margin-top:12px">
+          <button class="btn primary small" onclick="manualAdd()">Добавить</button>
+          <button class="btn small" onclick="toggleAdd()">Отмена</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>&#8470;</th><th>Участник</th><th>Для детей</th><th>Для родителей</th><th>Результат</th><th>Награда</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-note" id="panelEmpty"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">QR-код для рассылки родителям</div>
+      <div class="hint">Вставьте ссылку на викторину — например, на этот сайт или файл в облаке (Яндекс Диск, Google Диск). Родители наведут камеру телефона и сразу откроют викторину. Картинка QR-кода строится через интернет; её можно сохранить правой кнопкой мыши (на телефоне — долгим нажатием) и вставить в объявление.</div>
+      <div class="qr-row">
+        <input type="url" id="qrUrl" placeholder="https://...">
+        <button class="btn primary" onclick="makeQR()">Создать QR-код</button>
+      </div>
+      <div class="qr-out" id="qrOut"></div>
+    </div>
+  </section>
+</div>
+
+<!-- МОДАЛКА ПАРОЛЯ -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="modal-box">
+    <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+    <h3 id="pwTitle">Панель организатора</h3>
+    <p class="modal-sub">Введите пароль. Участникам он не сообщается.</p>
+    <input type="password" id="pwInput" onkeydown="if(event.key==='Enter')tryPass()" placeholder="Пароль" autocomplete="current-password">
+    <div class="pw-err" id="pwErr">Неверный пароль. Попробуйте ещё раз.</div>
+    <div class="modal-actions">
+      <button class="btn primary" id="pwSubmit" onclick="tryPass()">Войти</button>
+      <button class="btn ghost" onclick="closePw()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА СМЕНЫ ПАРОЛЯ -->
+<div class="modal" id="cpModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+  <div class="modal-box">
+    <div class="modal-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9 2 2-1.5 1.5 1.5 1.5-2.5 2.5-1.5-1.5-1.5 1.5"/></svg></div>
+    <h3 id="cpTitle">Сменить пароль</h3>
+    <p class="modal-sub">Придумайте новый пароль (не короче 4 символов) и сохраните его. Участникам его не сообщайте.</p>
+    <label for="cpNew">Новый пароль</label>
+    <input type="password" id="cpNew" placeholder="Новый пароль" autocomplete="new-password">
+    <label for="cpRepeat">Повторите пароль</label>
+    <input type="password" id="cpRepeat" placeholder="Ещё раз" autocomplete="new-password" onkeydown="if(event.key==='Enter')confirmChangePass()">
+    <div class="pw-err" id="cpErr"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="cpSubmit" onclick="confirmChangePass()">Сохранить пароль</button>
+      <button class="btn ghost" onclick="closeChangePass()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script>
+/* ===== Supabase backend ===== */
+const SUPABASE_URL='https://lkscoasyxfchkneodvqm.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxrc2NvYXN5eGZjaGtuZW9kdnFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTQ0NzUsImV4cCI6MjExMzE3MDQ3NX0.WBywZ66tPKgKIAIVdNEsSrt7VfxY_HM9gkJBL3F00Us';
+const STORAGE_KEY='gto_participants';
+const ORG_KEY='gto_org';
+const LASTNAME_KEY='gto_lastname';
+const DEFAULT_ORG_NAME='МДОБУ "Новосаратовский ДСКВ №1"';
+
+async function rpc(name, body){
+  const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{
+    method:'POST',
+    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})
+  });
+  if(!res.ok){
+    let msg='';
+    try{msg=await res.text()}catch(e){}
+    throw new Error('HTTP '+res.status+' '+msg);
+  }
+  const txt=await res.text();
+  return txt?JSON.parse(txt):null;
+}
+
+/* ===== quiz data ===== */
+const KIDS=[
+ {q:'Как расшифровывается ГТО?',opts:['Готов к труду и обороне','Главный талон отличника','Гулять три отпуска'],a:0},
+ {q:'Что самое полезное делать каждое утро?',opts:['Делать зарядку','Спать до обеда','Смотреть мультики'],a:0},
+ {q:'Что нужно надевать на занятие физкультурой?',opts:['Спортивную одежду и обувь','Панцирь черепахи','Пижаму с реслинг-тюрбаном'],a:0},
+ {q:'Зачем нужна разминка перед упражнениями?',opts:['Чтобы разогреть мышцы и не получить травму','Чтобы быстрее устать','Чтобы проголодаться'],a:0},
+ {q:'Какой значок ГТО самый главный и почётный?',opts:['Золотой','Прозрачный','Квадратный'],a:0},
+ {q:'Какие цвета у значков ГТО?',opts:['Бронза, серебро и золото','Синий, малиновый и зелёный','Только белый'],a:0},
+ {q:'Что ещё укрепляет здоровье, кроме спорта?',opts:['Прогулки, правильное питание и режим дня','Конфеты на ночь','Мультики до полуночи'],a:0},
+ {q:'С какого возраста можно сдавать нормы ГТО?',opts:['С 6–7 лет','Только со 100 лет','С рождения прямо в роддоме'],a:0},
+ {q:'Что такое бег?',opts:['Вид спорта и физическое упражнение','Вид танца','Сорт яблок'],a:0},
+ {q:'Как вернуться в строй после болезни?',opts:['Тренироваться постепенно и выполнять нормы ГТО','Лежать всё время','Есть много мороженого'],a:0}
+];
+const PARENTS=[
+ {q:'В каком году в СССР появился комплекс «Готов к труду и обороне»?',opts:['11 марта 1931 года','11 марта 1941 года','11 ноября 1961 года'],a:0,exp:'Комплекс ГТО появился в СССР 11 марта 1931 года и стал частью всесоюзного физкультурного движения.'},
+ {q:'Когда комплекс ГТО возродили в современной России?',opts:['В 2014 году','В 2001 году','В 2018 году'],a:0,exp:'24 марта 2014 года Президент России подписал указ о возрождении комплекса ГТО.'},
+ {q:'Сколько возрастных ступеней в современном комплексе ГТО?',opts:['18','12','25'],a:0,exp:'Сегодня в комплексе 18 ступеней — от детей 6–7 лет до участников 70 лет и старше.'},
+ {q:'Какие знаки отличия ГТО существуют?',opts:['Бронзовый, серебряный и золотой','Только золотой','Медали трёх городов'],a:0,exp:'Знаки бывают бронзовые, серебряные и золотые.'},
+ {q:'Как определяют итоговый знак, если результаты по испытаниям разные?',opts:['По наименьшему из уровней результатов','По наибольшему результату','По жребию'],a:0,exp:'Итоговый знак определяется по наименьшему из уровней результатов, показанных по всем испытаниям.'},
+ {q:'Сколько попыток даётся на одном испытании в день сдачи?',opts:['Одна','Три','Сколько успеешь'],a:0,exp:'На каждом испытании у участника только одна попытка.'},
+ {q:'С какого возраста можно участвовать в комплексе ГТО?',opts:['С 6 лет','Только с 14 лет','Только с 18 лет'],a:0,exp:'Комплекс открыт для всех: самые младшие ступени — для детей 6–7 лет.'},
+ {q:'Обязательно ли сдавать нормы ГТО?',opts:['Нет, участие добровольное','Да, для всех граждан обязательно','Только для спортсменов'],a:0,exp:'Участие в комплексе ГТО добровольное.'},
+ {q:'Как называлась первая возрастная ступень комплекса в СССР?',opts:['«Будь готов к труду и обороне СССР»','«Юный богатырь»','«Крепыш»'],a:0,exp:'Первая ступень советского комплекса называлась «Будь готов к труду и обороне СССР».'},
+ {q:'Что даёт золотой значок ГТО выпускнику школы при поступлении в вуз?',opts:['Дополнительные баллы к сумме ЕГЭ','Бесплатное общежитие','Автоматический зачёт всех экзаменов'],a:0,exp:'Вузы начисляют за золотой значок дополнительные баллы к сумме ЕГЭ; сколько именно — решает сам вуз.'}
+];
+
+let S={name:'',block:null,idx:0,score:0};
+let PARTS=loadP();
+let ORG=loadOrg();
+let ADMIN_PASS='';
+let ADMIN_LIST=[];
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function loadP(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveP(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(PARTS))}catch(e){}}
+function loadOrg(){
+  try{
+    const o=JSON.parse(localStorage.getItem(ORG_KEY)||'{}')||{};
+    return {name:o.name||DEFAULT_ORG_NAME,date:o.date||''};
+  }catch(e){return{name:DEFAULT_ORG_NAME,date:''}}
+}
+function saveOrgLocal(){try{localStorage.setItem(ORG_KEY,JSON.stringify(ORG))}catch(e){}}
+function today(){const d=new Date();return d.toLocaleDateString('ru-RU')}
+function nowStr(){const d=new Date();return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function normalizeRow(r){
+  if(!r)return r;
+  return {
+    id:r.id,
+    key:r.key||String(r.name||'').trim().toLowerCase(),
+    name:r.name||'',
+    kids:r.kids==null?null:Number(r.kids),
+    kidsDate:r.kidsDate||r.kids_date||null,
+    parents:r.parents==null?null:Number(r.parents),
+    parentsDate:r.parentsDate||r.parents_date||null,
+    customAward:r.customAward||r.custom_award||null
+  };
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(msg,type){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast '+(type||'ok');
+  el.textContent=msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{el.style.transition='opacity .25s,transform .25s';el.style.opacity='0';el.style.transform='translateY(8px)';setTimeout(()=>el.remove(),260)},3200);
+}
+
+function pct(p){
+  let done=0,tot=0;
+  if(p.kids!=null){done++;tot+=p.kids}
+  if(p.parents!=null){done++;tot+=p.parents}
+  return done?Math.round(tot/(done*10)*100):0;
+}
+function totalScore(p){let t=0;if(p.kids!=null)t+=p.kids;if(p.parents!=null)t+=p.parents;return t}
+function autoAward(p){const x=pct(p);return x>=90?'gold':(x>=70?'silver':(x>=50?'bronze':'part'))}
+function award(p){return p.customAward||autoAward(p)}
+const AW_NAMES={gold:'Диплом победителя',silver:'Диплом призёра (серебро)',bronze:'Диплом призёра (бронза)',part:'Грамота участника',thanks:'Благодарность'};
+const AW_TITLES={gold:'ДИПЛОМ ПОБЕДИТЕЛЯ',silver:'ДИПЛОМ ПРИЗЁРА',bronze:'ДИПЛОМ ПРИЗЁРА',part:'ГРАМОТА УЧАСТНИКА',thanks:'БЛАГОДАРНОСТЬ'};
+const AW_TEXT={
+ gold:'за отличные результаты в викторине «Готов к труду и обороне!» и верность спортивным традициям',
+ silver:'за высокие результаты в викторине «Готов к труду и обороне!»',
+ bronze:'за хорошие результаты в викторине «Готов к труду и обороне!»',
+ part:'за активное участие в викторине «Готов к труду и обороне!»',
+ thanks:'за активное участие в викторине «Готов к труду и обороне!» и поддержку спортивных традиций семьи'};
+const MEDAL_TEXT={gold:'ЗОЛОТО',silver:'СЕРЕБРО',bronze:'БРОНЗА',part:'УЧАСТНИК',thanks:'СПАСИБО'};
+const LETTERS=['А','Б','В','Г'];
+
+/* ===== quiz flow ===== */
+function startName(block){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){toast('Пожалуйста, впишите имя — иначе диплом будет безымянным.','warn');document.getElementById('nameInput').focus();return}
+  S.name=n;
+  try{localStorage.setItem(LASTNAME_KEY,n)}catch(e){}
+  startQuiz(block);
+}
+function startQuiz(block){
+  S.block=block;S.idx=0;S.score=0;
+  show('screen-quiz');renderQ();
+}
+function renderQ(){
+  const list=S.block==='kids'?KIDS:PARENTS;
+  if(S.idx>=list.length){finishBlock();return}
+  const item=list[S.idx];
+  document.getElementById('qWho').textContent=(S.block==='kids'?'Викторина для детей':'Викторина для родителей')+' · вопрос '+(S.idx+1)+' из '+list.length+' · '+S.name;
+  document.getElementById('qScore').textContent='Очки: '+S.score;
+  document.getElementById('qProg').style.width=Math.round(S.idx/list.length*100)+'%';
+  document.getElementById('qText').textContent=item.q;
+  const fb=document.getElementById('fb');fb.className='fb';fb.textContent='';
+  const nextBtn=document.getElementById('nextBtn');
+  nextBtn.style.display='none';
+  nextBtn.textContent='Дальше →';
+  const box=document.getElementById('opts');box.innerHTML='';
+  const correct=item.opts[item.a];
+  const opts=item.opts.slice().sort(()=>Math.random()-0.5);
+  opts.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML='<span class="opt-letter">'+(LETTERS[i]||i+1)+'</span><span class="opt-text"></span>';
+    b.querySelector('.opt-text').textContent=t;
+    b.onclick=()=>answer(b,t,correct,item);
+    box.appendChild(b);
+  });
+}
+function answer(btn,t,correct,item){
+  const box=document.getElementById('opts');
+  Array.prototype.forEach.call(box.children,b=>{b.disabled=true;if(b.querySelector('.opt-text').textContent===correct)b.classList.add('correct')});
+  const ok=(t===correct);
+  if(ok){S.score++;btn.classList.add('correct')}else{btn.classList.add('wrong')}
+  const fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML='<b>'+(ok?'Правильно!':'Увы, не так.')+'</b> Правильный ответ: «'+esc(correct)+'».'+(item.exp?'<br>'+esc(item.exp):'');
+  document.getElementById('qScore').textContent='Очки: '+S.score;
+  const nextBtn=document.getElementById('nextBtn');
+  nextBtn.style.display='inline-flex';
+  const list=S.block==='kids'?KIDS:PARENTS;
+  if(S.idx===list.length-1)nextBtn.textContent='Показать диплом';
+}
+function nextQ(){S.idx++;renderQ()}
+
+async function finishBlock(){
+  const key=S.name.trim().toLowerCase();
+  let p=PARTS.find(x=>x.key===key);
+  if(!p){p={key:key,name:S.name.trim(),kids:null,parents:null};PARTS.push(p)}
+  const d=nowStr();
+  let saved=null;
+  try{
+    const res=await rpc('gto_save_result',{p_name:S.name.trim(),p_block:S.block,p_score:S.score,p_date:d});
+    saved=normalizeRow(res);
+  }catch(e){
+    toast('Нет связи с сервером — результат сохранён на этом устройстве.','warn');
+  }
+  if(saved){
+    const idx=PARTS.findIndex(x=>x.key===key);
+    if(idx>=0)PARTS[idx]=saved;else PARTS.push(saved);
+    p=saved;
+  }else{
+    if(S.block==='kids'){p.kids=S.score;p.kidsDate=d}else{p.parents=S.score;p.parentsDate=d}
+    p.customAward=null;
+  }
+  saveP();
+  showResult(p);
+}
+function showResult(p){
+  const list=S.block==='kids'?KIDS:PARENTS;
+  const aw=award(p);
+  document.getElementById('resMedal').innerHTML=medalHTML(aw);
+  document.getElementById('resLine').textContent=S.name+', ваш результат: '+S.score+' из '+list.length+'!';
+  const doneKids=p.kids!=null,doneParents=p.parents!=null;
+  let sub='';
+  if(doneKids&&doneParents)sub='Общий итог за два блока: '+pct(p)+'%. Награда — '+AW_NAMES[aw].toLowerCase()+'.';
+  else sub='Пройдите и второй блок — очки сложатся, а диплом обновится автоматически.';
+  document.getElementById('resSub').textContent=sub;
+  const ob=document.getElementById('otherBlockBtn');
+  if(!doneKids&&S.block==='parents'){ob.style.display='inline-flex';ob.innerHTML='&#9654; Теперь блок для детей'}
+  else if(!doneParents&&S.block==='kids'){ob.style.display='inline-flex';ob.innerHTML='&#9654; Теперь блок для родителей'}
+  else{ob.style.display='none'}
+  renderDiplomaPreview(p);
+  show('screen-result');
+}
+function renderDiplomaPreview(p){
+  const cont=document.getElementById('diplomaPreview');
+  cont.innerHTML='<div class="dip-scale"><div class="dip-holder">'+diplomaHTML(p)+'</div></div>';
+  requestAnimationFrame(()=>fitDiploma(cont));
+}
+function fitDiploma(cont){
+  const holder=cont.querySelector('.dip-holder');
+  const d=cont.querySelector('.diploma');
+  if(!holder||!d)return;
+  const dw=d.offsetWidth||1123,dh=d.offsetHeight||794;
+  const scale=Math.min(1,Math.max(0.1,cont.clientWidth/dw));
+  holder.style.width=(dw*scale)+'px';
+  holder.style.height=(dh*scale)+'px';
+  d.style.transform='scale('+scale+')';
+}
+window.addEventListener('resize',()=>{
+  const cont=document.getElementById('diplomaPreview');
+  if(cont&&cont.querySelector('.diploma'))fitDiploma(cont);
+});
+function goOtherBlock(){
+  const p=currentP();
+  if(!p){show('screen-home');return}
+  startQuiz(p.kids==null?'kids':'parents');
+}
+function currentP(){
+  const key=S.name.trim().toLowerCase();
+  return PARTS.find(x=>x.key===key);
+}
+function resetName(){S={name:'',block:null,idx:0,score:0};show('screen-home')}
+
+function medalHTML(aw,small){
+  return '<div class="medal '+aw+'"'+(small?' style="width:84px;height:84px;font-size:12px"':'')+'><span>&#9733;<br>'+MEDAL_TEXT[aw]+'</span></div>';
+}
+/* ===== diploma template (from diplomy_gto.html) ===== */
+const DIP_TYPES={
+  gold:{word:'ДИПЛОМ',sub:'победителя · I степени',tag:'Диплом победителя',cls:'gold',color:'#D4AF37',ring:'#8a6a1c',
+    desc:'за победу в викторине «Готов к труду и обороне», отличное знание традиций ГТО и большой интерес к спорту'},
+  silver:{word:'ДИПЛОМ',sub:'призёра · II степени',tag:'Диплом призёра',cls:'silver',color:'#B9C0CC',ring:'#6f7885',
+    desc:'за призовое место в викторине «Готов к труду и обороне» и отличные знания о спорте и традициях ГТО'},
+  bronze:{word:'ДИПЛОМ',sub:'призёра · III степени',tag:'Диплом призёра',cls:'bronze',color:'#C77B43',ring:'#8a4f26',
+    desc:'за призовое место в викторине «Готов к труду и обороне» и отличные знания о спорте и традициях ГТО'},
+  part:{word:'ГРАМОТА',sub:'участника викторины',tag:'Грамота участника',cls:'participant',color:'#7FA05B',ring:'#4c6235',
+    desc:'за участие в викторине «Готов к труду и обороне» и стремление быть сильным, ловким и здоровым'},
+  thanks:{word:'БЛАГОДАРНОСТЬ',sub:'родителям',tag:'Благодарность',cls:'family',color:'#1F3B73',ring:'#152a52',
+    desc:'за поддержку спортивных начинаний детей и активное участие в викторине «Готов к труду и обороне»'}
+};
+function fmtDiplomaDate(iso){
+  if(!iso)return '« ___ » ____________ 2026 г.';
+  const p=String(iso).split('-');
+  if(p.length!==3)return '« ___ » ____________ 2026 г.';
+  const m=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  return parseInt(p[2],10)+' '+m[parseInt(p[1],10)-1]+' '+p[0]+' г.';
+}
+function diplomaBadgeSVG(){
+  return '<svg class="dip-badge" viewBox="0 0 140 150" aria-hidden="true">'
+    +'<g stroke="#C9932B" stroke-width="3.5" stroke-linecap="round"><line x1="117.0" y1="60.0" x2="127.0" y2="60.0"/> <line x1="110.7" y1="83.5" x2="119.4" y2="88.5"/> <line x1="93.5" y1="100.7" x2="98.5" y2="109.4"/> <line x1="70.0" y1="107.0" x2="70.0" y2="117.0"/> <line x1="46.5" y1="100.7" x2="41.5" y2="109.4"/> <line x1="29.3" y1="83.5" x2="20.6" y2="88.5"/> <line x1="23.0" y1="60.0" x2="13.0" y2="60.0"/> <line x1="29.3" y1="36.5" x2="20.6" y2="31.5"/> <line x1="46.5" y1="19.3" x2="41.5" y2="10.6"/> <line x1="70.0" y1="13.0" x2="70.0" y2="3.0"/> <line x1="93.5" y1="19.3" x2="98.5" y2="10.6"/> <line x1="110.7" y1="36.5" x2="119.4" y2="31.5"/></g>'
+    +'<circle cx="70" cy="60" r="40" fill="#fffdf8" stroke="#C9932B" stroke-width="4"/>'
+    +'<circle cx="70" cy="60" r="32" fill="#B01B2E" stroke="#C9932B" stroke-width="2.5"/>'
+    +'<polygon points="70.0,39.0 74.6,51.7 88.1,52.1 77.4,60.4 81.2,73.4 70.0,65.8 58.8,73.4 62.6,60.4 51.9,52.1 65.4,51.7" fill="#fff"/>'
+    +'<path d="M70 99 L57 132 L70 123 L83 132 Z" fill="#1F3B73"/>'
+    +'<path d="M70 105 L60 128 L70 121 L80 128 Z" fill="#fffdf8"/>'
+    +'<path d="M70 112 L63 126 L70 120 L77 126 Z" fill="#B01B2E"/>'
+    +'</svg>';
+}
+function diplomaMedalSVG(color,ring){
+  return '<svg class="dip-medal-svg" viewBox="0 0 100 132" aria-hidden="true">'
+    +'<path d="M38 62 L22 126 L50 102 Z" fill="#1F3B73"/>'
+    +'<path d="M62 62 L78 126 L50 102 Z" fill="#B01B2E"/>'
+    +'<circle cx="50" cy="42" r="30" fill="'+color+'" stroke="'+ring+'" stroke-width="2.5"/>'
+    +'<circle cx="50" cy="42" r="23.5" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/>'
+    +'<text x="50" y="36" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11.5" fill="rgba(255,255,255,.9)">ГТО</text>'
+    +'<polygon points="50.0,29.0 52.7,36.3 60.5,36.6 54.4,41.4 56.5,48.9 50.0,44.6 43.5,48.9 45.6,41.4 39.5,36.6 47.3,36.3" fill="#fffdf8"/>'
+    +'</svg>';
+}
+function diplomaFlourish(){
+  return '<svg class="dip-flourish" viewBox="0 0 230 10" aria-hidden="true">'
+    +'<path d="M0 5 H96 M134 5 H230" stroke="#C9932B" stroke-width="2"/>'
+    +'<path d="M115 0 L122 5 L115 10 L108 5 Z" fill="#B01B2E"/>'
+    +'</svg>';
+}
+function diplomaHTML(p){
+  const key=award(p);
+  const t=DIP_TYPES[key]||DIP_TYPES.part;
+  const o=ORG||{};
+  const nm=String(p.name||'_______________');
+  const nameCls=nm.length>30?'dip-person long':'dip-person';
+  return '<article class="diploma" data-type="'+key+'">'
+    +'<span class="dip-corner tl"></span><span class="dip-corner tr"></span><span class="dip-corner bl"></span><span class="dip-corner br"></span>'
+    +'<p class="dip-organization">'+esc(o.name||DEFAULT_ORG_NAME)+'</p>'
+    +diplomaBadgeSVG()
+    +'<div class="dip-word">'+t.word+'</div>'
+    +'<div class="dip-subtitle">'+t.sub+'</div>'
+    +diplomaFlourish()
+    +'<div class="dip-tagline">Викторина «Готов к труду и обороне»</div>'
+    +(key==='thanks'?'':'<p class="dip-lead">награждается</p>')
+    +'<div class="'+nameCls+'">'+esc(nm)+'</div>'
+    +'<p class="dip-desc">'+t.desc+'</p>'
+    +diplomaMedalSVG(t.color,t.ring)
+    +'<div class="dip-bottom2">'
+    +'<div>Дата: <span class="dip-sig">'+fmtDiplomaDate(o.date)+'</span></div>'
+    +'<div>Воспитатель: <span class="dip-sig">&nbsp;</span></div>'
+    +'</div>'
+    +'</article>';
+}
+function printCurrent(){
+  const p=currentP();if(!p)return;
+  document.getElementById('printArea').innerHTML=diplomaHTML(p);
+  window.print();
+}
+function printAllDiplomas(){
+  if(!ADMIN_LIST.length){toast('Список участников пуст.','warn');return}
+  document.getElementById('printArea').innerHTML=ADMIN_LIST.map(diplomaHTML).join('');
+  window.print();
+}
+
+/* ===== admin auth ===== */
+function openPanel(){
+  const m=document.getElementById('pwModal');
+  m.classList.add('show');
+  const input=document.getElementById('pwInput');
+  input.value='';
+  document.getElementById('pwErr').style.display='none';
+  setTimeout(()=>input.focus(),60);
+}
+function closePw(){document.getElementById('pwModal').classList.remove('show')}
+async function tryPass(){
+  const pass=document.getElementById('pwInput').value;
+  const err=document.getElementById('pwErr');
+  const btn=document.getElementById('pwSubmit');
+  if(!pass){err.textContent='Введите пароль.';err.style.display='block';return}
+  err.style.display='none';btn.disabled=true;btn.textContent='Проверяем…';
+  let ok=false;
+  try{ok=await rpc('gto_admin_login',{p_pass:pass})}
+  catch(e){err.textContent='Нет связи с сервером. Попробуйте чуть позже.';err.style.display='block';btn.disabled=false;btn.textContent='Войти';return}
+  btn.disabled=false;btn.textContent='Войти';
+  if(ok){
+    ADMIN_PASS=pass;
+    closePw();
+    show('screen-panel');
+    await loadAdminData();
+  }else{
+    err.textContent='Неверный пароль. Попробуйте ещё раз.';
+    err.style.display='block';
+    document.getElementById('pwInput').select();
+  }
+}
+function goHome(){
+  ADMIN_PASS='';
+  S={name:'',block:null,idx:0,score:0};
+  show('screen-home');
+}
+function changePass(){
+  const m=document.getElementById('cpModal');
+  document.getElementById('cpNew').value='';
+  document.getElementById('cpRepeat').value='';
+  document.getElementById('cpErr').style.display='none';
+  m.classList.add('show');
+  setTimeout(()=>document.getElementById('cpNew').focus(),60);
+}
+function closeChangePass(){document.getElementById('cpModal').classList.remove('show')}
+async function confirmChangePass(){
+  const np=document.getElementById('cpNew').value.trim();
+  const rp=document.getElementById('cpRepeat').value.trim();
+  const err=document.getElementById('cpErr');
+  const fail=msg=>{err.textContent=msg;err.style.display='block'};
+  if(np.length<4){fail('Пароль должен быть не короче 4 символов.');return}
+  if(np!==rp){fail('Пароли не совпадают.');return}
+  const btn=document.getElementById('cpSubmit');
+  btn.disabled=true;btn.textContent='Сохраняем…';
+  let ok=false;
+  try{ok=await rpc('gto_change_password',{p_old:ADMIN_PASS,p_new:np})}
+  catch(e){btn.disabled=false;btn.textContent='Сохранить пароль';fail('Нет связи с сервером. Попробуйте ещё раз.');return}
+  btn.disabled=false;btn.textContent='Сохранить пароль';
+  if(ok){
+    ADMIN_PASS=np;
+    closeChangePass();
+    toast('Пароль изменён. Запишите его — иначе доступ к панели придётся сбрасывать.','ok');
+  }else{
+    fail('Не удалось изменить пароль. Попробуйте ещё раз.');
+  }
+}
+
+/* ===== admin panel ===== */
+function toggleAdd(){document.getElementById('addForm').classList.toggle('show')}
+async function reloadAdmin(){await loadAdminData();toast('Список обновлён.','ok')}
+async function loadAdminData(){
+  const empty=document.getElementById('panelEmpty');
+  empty.textContent='Загружаем результаты…';
+  try{
+    const [list,settings]=await Promise.all([
+      rpc('gto_admin_list',{p_pass:ADMIN_PASS}),
+      rpc('gto_get_public_settings',{})
+    ]);
+    if(list===null){toast('Сессия устарела — войдите в панель заново.','err');goHome();return}
+    ADMIN_LIST=(Array.isArray(list)?list:[]).map(normalizeRow);
+    if(settings){
+      ORG={name:settings.name||DEFAULT_ORG_NAME,date:settings.date||''};
+      saveOrgLocal();
+      document.getElementById('orgName').value=ORG.name;
+      document.getElementById('orgDate').value=ORG.date;
+    }
+    renderPanel();
+    const qr=document.getElementById('qrUrl');
+    if(!qr.value){
+      qr.value=(location.protocol==='http:'||location.protocol==='https:')?location.href.split('#')[0]:'';
+    }
+  }catch(e){
+    ADMIN_LIST=[];
+    renderPanel();
+    toast('Не удалось загрузить данные с сервера.','err');
+  }
+}
+function renderPanel(){
+  const tb=document.getElementById('tbody');
+  const empty=document.getElementById('panelEmpty');
+  const n=ADMIN_LIST.length;
+  if(!n){
+    tb.innerHTML='';
+    empty.textContent='Пока никто не прошёл викторину. Как только участники пройдут блоки, результаты появятся здесь автоматически.';
+  }else{
+    let opts='';
+    Object.keys(AW_NAMES).forEach(k=>{opts+='<option value="'+k+'">'+AW_NAMES[k]+'</option>'});
+    tb.innerHTML=ADMIN_LIST.map((p,i)=>{
+      const auto=autoAward(p);
+      const cur=p.customAward||'';
+      const sel='<select aria-label="Награда" onchange="setAward(\''+esc(p.id)+'\',this.value)">'
+        +'<option value="auto"'+(cur?'':' selected')+'>Авто ('+AW_NAMES[auto].toLowerCase()+')</option>'
+        +opts.replace('value="'+cur+'"','value="'+cur+'" selected')+'</select>';
+      return '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td>'
+        +'<td>'+(p.kids!=null?p.kids+' / 10<span class="sub">'+esc(p.kidsDate||'')+'</span>':'—')+'</td>'
+        +'<td>'+(p.parents!=null?p.parents+' / 10<span class="sub">'+esc(p.parentsDate||'')+'</span>':'—')+'</td>'
+        +'<td><b>'+pct(p)+'%</b><span class="sub">'+totalScore(p)+' из 20</span></td>'
+        +'<td>'+sel+'</td>'
+        +'<td><button class="del" title="Удалить" onclick="delPart(\''+esc(p.id)+'\')">&#10005;</button></td></tr>';
+    }).join('');
+    empty.textContent='Всего участников: '+n+'.';
+  }
+  const avg=n?Math.round(ADMIN_LIST.reduce((s,p)=>s+pct(p),0)/n):0;
+  const gold=ADMIN_LIST.filter(p=>award(p)==='gold').length;
+  document.getElementById('statTotal').textContent=n;
+  document.getElementById('statAvg').textContent=avg+'%';
+  document.getElementById('statGold').textContent=gold;
+}
+async function manualAdd(){
+  const nameEl=document.getElementById('addName');
+  const scoresEl=document.getElementById('addScores');
+  const n=nameEl.value.trim();
+  if(!n){toast('Впишите имя.','warn');return}
+  const raw=scoresEl.value.trim();
+  let kids=null,parents=null;
+  if(raw){
+    const parts=raw.split(',').map(x=>parseInt(x.trim(),10));
+    if(!isNaN(parts[0]))kids=Math.min(10,Math.max(0,parts[0]));
+    if(parts.length>1&&!isNaN(parts[1]))parents=Math.min(10,Math.max(0,parts[1]));
+  }
+  try{
+    const ok=await rpc('gto_admin_add',{p_pass:ADMIN_PASS,p_name:n,p_kids:kids,p_parents:parents});
+    if(!ok){toast('Не удалось добавить участника.','err');return}
+    nameEl.value='';scoresEl.value='';
+    document.getElementById('addForm').classList.remove('show');
+    await loadAdminData();
+    toast('Участник добавлен.','ok');
+  }catch(e){toast('Нет связи с сервером.','err')}
+}
+async function setAward(id,val){
+  const awardVal=(val==='auto')?null:val;
+  try{
+    const ok=await rpc('gto_admin_set_award',{p_pass:ADMIN_PASS,p_id:id,p_award:awardVal});
+    if(!ok){toast('Не удалось изменить награду.','err');await loadAdminData();return}
+    const p=ADMIN_LIST.find(x=>x.id===id);
+    if(p)p.customAward=awardVal;
+    renderPanel();
+  }catch(e){toast('Нет связи с сервером.','err');await loadAdminData()}
+}
+async function delPart(id){
+  const p=ADMIN_LIST.find(x=>x.id===id);
+  if(!p)return;
+  if(!confirm('Удалить участника «'+p.name+'» из списка?'))return;
+  try{
+    const ok=await rpc('gto_admin_delete',{p_pass:ADMIN_PASS,p_id:id});
+    if(!ok){toast('Не удалось удалить участника.','err');return}
+    await loadAdminData();
+    toast('Участник удалён.','ok');
+  }catch(e){toast('Нет связи с сервером.','err')}
+}
+async function clearAll(){
+  if(!ADMIN_LIST.length){toast('Список уже пуст.','warn');return}
+  if(!confirm('Удалить всех участников из списка? Действие необратимо.'))return;
+  try{
+    const ok=await rpc('gto_admin_clear',{p_pass:ADMIN_PASS});
+    if(!ok){toast('Не удалось очистить список.','err');return}
+    await loadAdminData();
+    toast('Список очищен.','ok');
+  }catch(e){toast('Нет связи с сервером.','err')}
+}
+async function saveOrg(){
+  ORG={
+    name:document.getElementById('orgName').value.trim(),
+    date:document.getElementById('orgDate').value
+  };
+  saveOrgLocal();
+  if(!ADMIN_PASS)return;
+  try{
+    const ok=await rpc('gto_admin_set_org',{p_pass:ADMIN_PASS,p_name:ORG.name,p_date:ORG.date});
+    if(ok)toast('Данные для дипломов сохранены.','ok');
+    else toast('Не удалось сохранить данные для дипломов.','err');
+  }catch(e){
+    toast('Нет связи с сервером — данные сохранены только на этом устройстве.','warn');
+  }
+}
+document.getElementById('orgName').addEventListener('change',saveOrg);
+document.getElementById('orgDate').addEventListener('change',saveOrg);
+
+/* ===== Excel CSV export ===== */
+function exportExcel(){
+  if(!ADMIN_LIST.length){toast('Список участников пуст.','warn');return}
+  const rows=[['№','Участник','Баллы «Для детей»','Баллы «Для родителей»','Всего баллов','Результат, %','Награда','Дата последнего прохождения']];
+  ADMIN_LIST.forEach((p,i)=>{
+    const d=p.parentsDate||p.kidsDate||'';
+    rows.push([i+1,p.name,p.kids==null?'':p.kids,p.parents==null?'':p.parents,totalScore(p),pct(p)+'%',AW_NAMES[award(p)],d]);
+  });
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='uchastniki_gto.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('Файл uchastniki_gto.csv сформирован.','ok');
+}
+
+/* ===== QR ===== */
+function makeQR(){
+  const input=document.getElementById('qrUrl');
+  const u=(input.value.trim()||input.placeholder||'').trim();
+  if(!u){toast('Вставьте ссылку на викторину.','warn');input.focus();return}
+  const src='https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data='+encodeURIComponent(u);
+  document.getElementById('qrOut').innerHTML=
+    '<div class="qr-result">'
+    +'<img src="'+src+'" alt="QR-код" width="220" height="220" onerror="this.parentNode.innerHTML=\'<div class=&quot;qr-text&quot; style=&quot;color:#b02118&quot;>QR-код не построился: похоже, нет доступа в интернет. Откройте страницу онлайн и попробуйте снова.</div>\'">'
+    +'<div class="qr-text"><b>Наведите камеру телефона на код</b> — откроется викторина.<br><br>Картинку можно сохранить: на компьютере — правой кнопкой мыши, на телефоне — долгим нажатием. Ссылка: <span style="word-break:break-all">'+esc(u)+'</span></div>'
+    +'</div>';
+}
+
+/* ===== public settings sync ===== */
+async function syncPublicSettings(){
+  try{
+    const s=await rpc('gto_get_public_settings',{});
+    if(s){
+      ORG={name:s.name||DEFAULT_ORG_NAME,date:s.date||''};
+      saveOrgLocal();
+    }
+  }catch(e){/* offline fallback uses localStorage */}
+}
+
+/* ===== start ===== */
+(function init(){
+  try{
+    const ln=localStorage.getItem(LASTNAME_KEY);
+    if(ln)document.getElementById('nameInput').value=ln;
+  }catch(e){}
+  syncPublicSettings();
+})();
+</script>
+</body>
+</html>
